@@ -1,0 +1,30 @@
+# Node.js
+node_modules/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# dotenv environment files
+.env
+.env.*
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Optional: ignore database dumps
+*.sql
+
+# Optional: ignore build output
+/dist
+/build
+
+# Optional: ignore coverage reports
+coverage/
+
+# Optional: ignore VS Code settings
+.vscode/

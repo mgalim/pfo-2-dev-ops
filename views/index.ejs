@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Práctica Formativa 2</title>
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      html,
+      body {
+        height: 100%;
+        background: #0b0f13;
+        overflow: hidden; /* sin scroll */
+      }
+      .page-wrapper {
+        min-height: 100vh;
+      }
+    </style>
+  </head>
+  <body class="antialiased text-gray-200">
+    <div class="page-wrapper flex items-center justify-center">
+      <div class="w-full max-w-[1320px] px-6">
+        <div
+          class="flex flex-col items-center justify-center min-h-screen gap-8"
+        >
+          <!-- Card principal -->
+          <main
+            class="w-full bg-[#071018] border border-gray-800 rounded-2xl p-8 shadow-lg"
+          >
+            <header class="text-center mb-6">
+              <h1
+                class="text-4xl font-extrabold tracking-tight text-yellow-300"
+              >
+                Práctica Formativa 2
+              </h1>
+              <p class="mt-2 text-sm text-gray-400">
+                Contenedor Node + MySQL · Visualización de tabla empleados
+              </p>
+            </header>
+
+            <section class="w-full overflow-hidden">
+              <div class="w-full rounded-lg bg-[#08121a] p-4">
+                <table class="min-w-full table-fixed border-collapse">
+                  <thead>
+                    <tr class="text-left">
+                      <th class="px-4 py-3 text-sm font-semibold text-gray-300">
+                        ID
+                      </th>
+                      <th class="px-4 py-3 text-sm font-semibold text-gray-300">
+                        Nombre
+                      </th>
+                      <th class="px-4 py-3 text-sm font-semibold text-gray-300">
+                        Puesto
+                      </th>
+                      <th class="px-4 py-3 text-sm font-semibold text-gray-300">
+                        Seniority
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% if (rows && rows.length) { %> <%
+                    rows.forEach(function(r){ %>
+                    <tr class="border-t border-gray-700">
+                      <td class="px-4 py-4 text-lg font-medium">
+                        <span
+                          class="inline-block w-10 h-10 flex items-center justify-center rounded-full bg-yellow-900 text-yellow-300"
+                        >
+                          <%= r.id %>
+                        </span>
+                      </td>
+                      <td class="px-4 py-4 text-lg">
+                        <span class="text-yellow-200 font-semibold"
+                          ><%= r.nombre %></span
+                        >
+                      </td>
+                      <td class="px-4 py-4 text-lg">
+                        <span class="text-gray-300"><%= r.puesto %></span>
+                      </td>
+                      <td class="px-4 py-4 text-lg">
+                        <span class="text-yellow-400 font-medium"
+                          ><%= r.seniority %></span
+                        >
+                      </td>
+                    </tr>
+                    <% }) %> <% } else { %>
+                    <tr>
+                      <td
+                        colspan="4"
+                        class="px-4 py-6 text-center text-gray-500"
+                      >
+                        No hay registros
+                      </td>
+                    </tr>
+                    <% } %>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </main>
+
+          <!-- Footer -->
+          <footer class="w-full text-center text-sm text-gray-400">
+            Realizado por
+            <span class="text-yellow-300 font-medium">Breaking Code</span>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
